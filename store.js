@@ -7,7 +7,8 @@
 
    Documents (all small):
      settings      {household: 1 | 2 | 4}
-     p-YYYY-MM     {days: {"18": {c: "bd", s: {d: "12-d07" | null}}}}   c = meals cooked, s = swaps
+     p-YYYY-MM     {days: {"18": {c: "bd", r: {d: "12-d07" | null}}}}   c = meals cooked, r = swaps
+                   (swaps saved as "s" belong to the older meals, whose ids named other dishes: ignored)
      w-YYYY-MM-DD  {t: {"carrot": true | false}}                        shopping ticks, keyed by that week's Sunday
 
    Nothing is ever written on load. Only a real tap writes, one small merge per document at a time. */
@@ -98,8 +99,8 @@
 
   /* Swaps for a date: {d: "03-d07"} holds only the meals that were swapped */
   S.swaps = function (dateKey) {
-    var day = dayBody(dateKey), s = day && isObj(day.s) ? day.s : {}, out = {};
-    L.MEALS.forEach(function (m) { if (typeof s[m] === "string" && L.monthOfRecipe(s[m])) out[m] = s[m]; });
+    var day = dayBody(dateKey), s = day && isObj(day.r) ? day.r : {}, out = {};
+    L.MEALS.forEach(function (m) { if (typeof s[m] === "string" && L.monthOfRecipe(s[m])) out[m] = L.currentId(s[m]); });
     return out;
   };
 
@@ -162,7 +163,7 @@
     var cur = S.swaps(dateKey)[meal] || null;
     if (cur === (recipeId || null)) return;
     var s = {}; s[meal] = recipeId || null;
-    var days = {}; days[dayField(dateKey)] = { s: s };
+    var days = {}; days[dayField(dateKey)] = { r: s };
     change(monthDoc(dateKey), { days: days });
   };
 

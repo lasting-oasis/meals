@@ -86,7 +86,7 @@
 
   /* ---------- small shared pieces ---------- */
 
-  var STATUS_TEXT = { soon: "Coming soon", draft: "First draft, being double-checked", checked: "Checked" };
+  var STATUS_TEXT = { soon: "Coming soon", draft: "First draft", checked: "Checked" };
   function badge(status) {
     var s = STATUS_TEXT[status] ? status : "soon";
     return '<span class="badge badge-' + s + '">' + STATUS_TEXT[s] + "</span>";
@@ -219,7 +219,7 @@
       h += '<div class="dayactions">' +
         '<button type="button" class="btn' + (all ? " is-done" : " primary") + '" data-act="toggle-day" data-date="' + key + '" data-key="toggle-day" aria-pressed="' + (all ? "true" : "false") + '">' + icon("check") + (all ? "Whole day cooked" : "Mark the whole day cooked") + "</button>" +
         '<button type="button" class="btn" data-act="nav" data-to="shopping" data-key="to-shop">' + icon("shopping") + "This week\u2019s shopping list</button></div>";
-      if (info.status === "draft") h += '<p class="fineprint">' + esc(info.name) + " is a first draft that is still being double-checked.</p>";
+      if (info.status === "draft") h += '<p class="fineprint">' + esc(info.name) + " is a first draft. These recipes have not been cooked or tested.</p>";
     } else if (day.state === "loading") {
       h += skeletonMeals();
     } else if (day.state === "error") {
@@ -566,23 +566,50 @@
   /* ---------- About ---------- */
 
   var SOURCES = [
-    ["Dietary Guidelines for Americans, 2025-2030", "https://www.realfood.gov/documents/DGA.pdf", "The eating pattern the plan follows: vegetables, fruit, whole grains, dairy, protein, and little added sugar."],
-    ["Daily Servings guide", "https://www.realfood.gov/documents/Daily%20Serving%20Sizes.pdf", "What counts as one serving of each food group."],
-    ["American Heart Association, Fish and Omega-3 Fatty Acids", "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/fish-and-omega-3-fatty-acids", "Fish twice a week, especially fatty fish."],
     ["USDA FoodData Central", "https://fdc.nal.usda.gov/", "The calorie and protein values for each ingredient."],
-    ["FoodSafety.gov, Cook to a Safe Minimum Internal Temperature", "https://www.foodsafety.gov/print/pdf/node/10", "The safe cooking temperatures used in the recipe steps."],
-    ["Pitt County, NC, What\u2019s In Season", "https://www.pittcountync.gov/1150/Whats-In-Season", "The month by month lists of North Carolina produce."],
-    ["N.C. Cooperative Extension, NC Produce in Season", "https://brunswick.ces.ncsu.edu/news/nc-produce-in-season/", "A second look at what grows when in North Carolina."]
+    ["FoodSafety.gov, Cook to a Safe Minimum Internal Temperature", "https://www.foodsafety.gov/print/pdf/node/10", "The safe cooking temperatures used in the recipe steps."]
   ];
   V.SOURCES = SOURCES;
 
+  /* Where the ideas for 30 of the newer dishes came from. The recipes here are written for this plan. */
+  var IDEAS = [
+    [ "Lomo saltado", "Skinnytaste", "https://www.skinnytaste.com/lomo-saltado-peruvian-beef-stir-fry"],
+    [ "Chicken peanut stew", "N.C. Cooperative Extension", "https://sampson.ces.ncsu.edu/2023/12/west-african-inspired-chicken-peanut-stew"],
+    [ "Cuban picadillo", "A Sassy Spoon", "https://asassyspoon.com/cuban-picadillo"],
+    [ "Mujaddara", "Budget Bytes", "https://www.budgetbytes.com/mujaddara/"],
+    [ "Thai basil beef", "Tastes Better From Scratch", "https://tastesbetterfromscratch.com/thai-basil-beef-pad-gra-prow/"],
+    [ "Gyudon", "Just One Cookbook", "https://www.justonecookbook.com/gyudon"],
+    [ "Chicken shawarma", "Skinnytaste", "https://www.skinnytaste.com/chicken-shawarma-sheet-pan-dinner/"],
+    [ "Pizza beans", "Cookie and Kate", "https://cookieandkate.com/pizza-beans/"],
+    [ "Arayes", "RecipeTin Eats", "https://www.recipetineats.com/arayes-lebanese-meat-stuffed-pita/comment-page-7/"],
+    [ "Shaking beef", "Skinnytaste", "https://www.skinnytaste.com/vietnamese-shaking-beef-bo-luc-lac/"],
+    [ "Jerk chicken", "The Gingered Whisk", "https://thegingeredwhisk.com/fall-jamaican-jerk-chicken-sheet-pan/"],
+    [ "Dense bean salad", "iFoodReal", "https://ifoodreal.com/dense-bean-salad/"],
+    [ "Oklahoma onion burgers", "Atlas Obscura", "https://atlasobscura.com/foods/fried-onion-burger"],
+    [ "Frita cubana", "Panning the Globe", "https://www.panningtheglobe.com/the-cuban-frita-burger-frita-cubana"],
+    [ "Crunch wraps", "Damn Delicious", "https://damndelicious.net/2017/01/11/homemade-crunch-wrap-supreme/"],
+    [ "Crispy rice salad", "Well Plated", "https://www.wellplated.com/crispy-rice-salad/"],
+    [ "Okonomiyaki", "Budget Bytes", "https://www.budgetbytes.com/2016/08/savory-cabbage-pancakes-okonomiyaki/"],
+    [ "Hot honey beef bowls", "Eating Bird Food", "https://www.eatingbirdfood.com/viral-beef-cottage-cheese-bowl/"],
+    [ "Banh mi bowls", "Budget Bytes", "https://www.budgetbytes.com/banh-mi-bowls/"],
+    [ "Moroccan chicken couscous", "Jo Cooks", "https://www.jocooks.com/recipes/moroccan-chicken-couscous/"],
+    [ "Chicken Caesar smash tacos", "Pinch of Yum", "https://pinchofyum.com/chicken-caesar-smash-tacos"],
+    [ "Arroz con pollo", "Budget Bytes", "https://www.budgetbytes.com/arroz-con-pollo/"],
+    [ "Cincinnati chili", "Spend With Pennies", "https://www.spendwithpennies.com/cincinnati-chili/"],
+    [ "Chicken adobo", "RecipeTin Eats", "https://www.recipetineats.com/filipino-chicken-adobo-flavour-kapow/"],
+    [ "Savory oatmeal", "State of Tennessee", "https://tn.gov/wfhtn/resources/recipes/breakfast/bacon-cheddar-savory-oatmeal.html"],
+    [ "Blended baked oats", "The Roasted Root", "https://www.theroastedroot.net/banana-blended-baked-oats/"],
+    [ "Egg bites", "Love and Lemons", "https://www.loveandlemons.com/egg-bites/"],
+    [ "Sheet pan pancakes", "Budget Bytes", "https://www.budgetbytes.com/sheet-pan-pancakes/"],
+    [ "Turkish eggs", "The Mediterranean Dish", "https://www.themediterraneandish.com/cilbir-turkish-poached-eggs"],
+    [ "Chilaquiles", "Budget Bytes", "https://www.budgetbytes.com/chilaquiles/"]
+];
+
   var HOW = [
-    ["The day it is built around", "One person\u2019s day aims for about 1,800 to 2,200 calories and about 90 to 120 grams of protein. Breakfast aims for 350 to 500 calories, lunch 450 to 650, dinner 550 to 750 and the snack 150 to 300."],
-    ["Every day", "At least three servings of vegetables and about two of fruit, two to four servings of whole grains, dairy or a swap most days, and a real protein source at every meal. Most recipes have no added sugar, and none has more than about two teaspoons a serving. Cooking is in olive oil by default, with no deep-frying."],
-    ["Every week", "Fish or seafood at two or more lunches or dinners, at least one of them a fatty fish such as salmon, sardines, trout or mackerel. Beans, lentils, chickpeas, tofu or tempeh as the main protein at three or more meals. Red meat as the dinner main at most twice, and processed meat at most once, in small amounts."],
-    ["Variety", "No two dinners in a row share a main protein, and lunch and dinner on the same day never do. A dinner comes around at most twice in a month, at least ten days apart. At least two thirds of the produce comes from that month\u2019s North Carolina in-season list."],
-    ["Taste", "Every savory recipe builds flavor on purpose: something browned, an acid at the end, fresh herbs or a spice blend, and a contrast of textures. Real dishes people cook at home, with honest names."],
-    ["Practical", "Every recipe serves two and scales to one or four. At least 70 percent of dinners take 40 minutes or less and none takes over 90. Ingredients come from a regular North Carolina grocery store."]
+    ["Everyday food", "Chicken, ground beef and some steak, with eggs, beans, rice, pasta, potatoes and bread. Ingredients are ordinary grocery-store items. Store prices have not been checked."],
+    ["A lead flavor each month", "About a third of a month\u2019s lunches and dinners share one flavor. The rest come from other kitchens, using mostly the same groceries."],
+    ["The week", "Most weeks of dinners follow a simple pattern: three chicken nights, two ground beef, one steak and one other."],
+    ["Practical", "Every recipe serves two and scales to one or four. There are 40 breakfasts, and each shows up in three months. Snacks come from one short list used all year."]
   ];
 
   function fmtUpdated(s) {
@@ -609,13 +636,13 @@
     var ready = m.meta ? m.readyMonths().length : 0;
     var checked = m.meta ? m.readyMonths().filter(function (n) { return m.monthInfo(n).status === "checked"; }).length : 0;
     var h = '<section class="view view-about" aria-labelledby="about-title"><div class="viewhead"><div><p class="kicker">How it works</p><h1 id="about-title">About this plan</h1></div></div>';
-    h += '<p class="lede">A year of breakfast, lunch, dinner and a snack for adults aged 27 to 49 who cook at home in North Carolina. The aim is food you look forward to that also happens to be very good for you.</p>';
+    h += '<p class="lede">A year of breakfast, lunch, dinner and a snack from ordinary, low-cost groceries. Each month has a lead flavor, mixed with dishes from other kitchens.</p>';
     h += '<p class="disclaimer">This is general healthy eating for adults, not medical or weight-loss advice. If you have a health condition or a food allergy, check with a doctor or registered dietitian.</p>';
     if (m.meta) {
       h += '<p class="planstate">' + icon("leaf") + "<span>" + (ready >= 12 ? "All twelve months have meals" : ready + " of 12 months have meals so far") + (checked ? ", and " + checked + (checked === 1 ? " has" : " have") + " been double-checked" : "") + "." +
         (fmtUpdated(m.meta.updated) ? " Last updated " + esc(fmtUpdated(m.meta.updated)) + "." : "") + "</span></p>";
     }
-    h += '<h2>How the plan is built</h2><p class="fineprint">These are the rules every month is written to. They are this plan\u2019s own way of applying the sources below, not statements made by any of the sources. A month marked as a first draft is still being checked against them.</p><dl class="how">';
+    h += '<h2>How the plan is built</h2><p class="fineprint">How this plan is put together.</p><dl class="how">';
     HOW.forEach(function (x) { h += "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; });
     h += "</dl>";
     h += '<h2>Calories and protein</h2><p>Calories and protein are approximate. They are calculated from USDA FoodData Central values per 100 g of each ingredient. Salt, spices, fresh herbs, vinegar, broth, lemon and lime juice and other small-amount seasonings are not counted. Sodium is not calculated.</p>' +
@@ -623,6 +650,9 @@
     h += '<h2>Sources</h2><ol class="sources">' + SOURCES.map(function (x) {
       return '<li><a href="' + x[1] + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + "</a><span>" + esc(x[2]) + "</span></li>";
     }).join("") + "</ol>";
+    h += '<h2>Where the newer ideas came from</h2><p>These pages inspired 30 of the dishes. The recipes in this plan are its own versions and have not been tested.</p><ul class="credits">' + IDEAS.map(function (x) {
+      return '<li><a href="' + esc(x[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0] + ", " + x[1]) + "</a></li>";
+    }).join("") + "</ul>";
     h += '<h2>Your ticks and swaps</h2><p class="syncline">' + icon(s[0]) + "<span><strong>" + esc(s[1]) + ".</strong> " + esc(m.store.note || s[2]) + "</span></p>";
     h += '<h2>Image credits</h2><p>The food and month illustrations were drawn for this page.</p>';
     var credits = [];

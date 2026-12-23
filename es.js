@@ -324,20 +324,88 @@ winter squash => calabaza de invierno
 pecans => nueces pecanas
 `);
 
+  add(`
+Asian-inspired => Inspiración asiática
+Barbecue => Parrillada
+Cajun => Cajún
+Chinese-American => Chino-estadounidense
+Cincinnati-style => Estilo Cincinnati
+Filipino-inspired => Inspiración filipina
+German-inspired => Inspiración alemana
+Jamaican-inspired => Inspiración jamaicana
+Japanese-inspired => Inspiración japonesa
+Korean-inspired => Inspiración coreana
+Moroccan-inspired => Inspiración marroquí
+Oklahoma-style => Estilo Oklahoma
+Peruvian => Peruana
+Puerto Rican-inspired => Inspiración puertorriqueña
+Turkish-inspired => Inspiración turca
+Vietnamese-inspired => Inspiración vietnamita
+West African-inspired => Inspiración de África Occidental
+First draft => Primer borrador
+How this plan is put together. => Cómo está armado este plan.
+A year of breakfast, lunch, dinner and a snack from ordinary, low-cost groceries. Each month has a lead flavor, mixed with dishes from other kitchens. => Un año de desayuno, almuerzo, cena y merienda con despensa común y barata. Cada mes tiene un sabor principal, mezclado con platos de otras cocinas.
+Everyday food => Comida de todos los días
+Chicken, ground beef and some steak, with eggs, beans, rice, pasta, potatoes and bread. Ingredients are ordinary grocery-store items. Store prices have not been checked. => Pollo, carne molida y un poco de bistec, con huevos, frijoles, arroz, pasta, papas y pan. Son ingredientes comunes del supermercado. No se han revisado los precios.
+A lead flavor each month => Un sabor principal cada mes
+About a third of a month’s lunches and dinners share one flavor. The rest come from other kitchens, using mostly the same groceries. => Cerca de un tercio de los almuerzos y cenas del mes comparte un sabor. El resto viene de otras cocinas y usa casi la misma despensa.
+Where the newer ideas came from => De dónde salieron las ideas nuevas
+These pages inspired 30 of the dishes. The recipes in this plan are its own versions and have not been tested. => Estas páginas inspiraron 30 de los platos. Las recetas de este plan son versiones propias y no se han probado.
+The week => La semana
+Most weeks of dinners follow a simple pattern: three chicken nights, two ground beef, one steak and one other. => Casi todas las semanas de cenas siguen un patrón sencillo: tres noches de pollo, dos de carne molida, una de bistec y una de otra cosa.
+Every recipe serves two and scales to one or four. There are 40 breakfasts, and each shows up in three months. Snacks come from one short list used all year. => Cada receta rinde dos porciones y se ajusta a una o cuatro. Hay 40 desayunos y cada uno aparece en tres meses. Las meriendas salen de una lista corta que se usa todo el año.
+`);
+
   var THEMES = [
-    ["Ollas lentas, cítricos brillantes, verduras de la suerte", "Enero cocina a fuego lento: ollas de frijoles y verduras del Sur y de los Apalaches, guisos coreanos con el toque del gochujang, y sopas y estofados italianos con camote, berzas, coles de Bruselas, apio nabo y bok choy. Las naranjas, toronjas y clementinas en su mejor momento refrescan todo, con manzanas y cacahuates de Carolina del Norte en el desayuno y la merienda."],
-    ["Dals, tacos y cenas de bistró con cítricos de invierno", "Febrero cocina cálido y alegre: dals especiados y currys rápidos, cenas mexicanas entre semana y platos de bistró francés. Camotes, espinacas, zanahorias, apio nabo, colinabo, bok choy, manzanas y cacahuates sostienen el mes, con naranjas, toronjas y clementinas de temporada."],
-    ["Últimas raíces, primeras hojas, tres costas", "Marzo cocina en tres costas, Carolina, Grecia y Japón, sazonando los últimos camotes, colinabos, apios nabo y zanahorias con miso, limón, eneldo y un poco de humo. Espinacas, bok choy y las primeras hojas tiernas de primavera van en casi todo, con cítricos de invierno y cacahuates al lado."],
-    ["Hierbas frescas, espárragos y temporada de fresas", "Abril cocina rápido y verde: tazones vietnamitas y tailandeses llenos de menta, albahaca y cilantro, pastas y sopas italianas de primavera, y platos de Medio Oriente con limón, zumaque y tahini. Espárragos, rábanos, lechugas tiernas, cebollas de primavera y las primeras fresas de Carolina del Norte recorren todo el mes."],
-    ["Temporada de fresas, sartenes españolas y asados de Carolina", "Mayo cocina con un pie afuera: sartenes españolas y provenzales, platos regionales mexicanos y los primeros asados de Carolina del año. Las fresas están en su punto, los chícharos, calabacines, lechugas y hierbas llenan el mercado, y los arándanos llegan al cerrar el mes."],
-    ["Duraznos, maíz dulce y la parrilla de verano", "Junio cocina rápido y come afuera: platos sureños de verano, ensaladas y currys tailandeses y parrillas turcas y levantinas ahumadas. Duraznos, arándanos, moras, maíz dulce, pepinos, calabacitas, ejotes y papas nuevas recorren todo el mes."],
-    ["Humo de parrilla, islas griegas y calor caribeño", "Julio cocina afuera o no cocina: jerk, mojo y souvlaki a la parrilla, y platos sin cocción cuando la cocina hierve. Todo se apoya en los tomates, maíz dulce, duraznos, melones, okra, habas, frijoles de campo, pepinos y moras de Carolina del Norte."],
-    ["Tomates en su punto, tres cocinas soleadas, sin prisa", "Agosto cocina rápido y come afuera: platos italianos de pleno verano, mezze libaneses y Tex-Mex fresco con tomates en su punto, berenjena, pimientos, okra, maíz dulce y habas. Duraznos, higos y melones sostienen desayunos y meriendas, y las primeras manzanas y peras llegan a fin de mes."],
-    ["Especias de cosecha: tajines, woks y manzanas de Carolina", "Septiembre cocina con un pie en el verano y otro en el otoño: tomates tardíos, ejotes y chiles picantes junto a las primeras manzanas, peras, higos, uvas, calabazas y camotes. Los tajines marroquíes, las cenas al wok de Sichuan y Cantón y la mesa sureña de cosecha se turnan en la estufa."],
-    ["Ollas toscanas, especias indias, consuelo alpino", "Octubre cocina lento y dorado: manzanas, calabaza de invierno, coliflor, kale y berzas van a sopas toscanas de pan, currys punyabíes, bengalíes y del sur de la India, y cenas alemanas y alpinas. Espera tostadas de centeno, cebollas lentas, semillas de mostaza saltando en la sartén y un chili de calabaza en Halloween."],
-    ["Un Día de Gracias más ligero, otoño japonés y calidez persa y turca", "Noviembre cocina rápido entre semana y lento en la fiesta: miso y champiñones, guisos de nuez y granada, sopa de lentejas rojas y una mesa de Acción de Gracias más ligera. Camotes, berzas, repollo, manzanas, calabaza de invierno y pecanas nuevas sostienen el mes."],
-    ["Fiestas más ligeras, chiles de invierno, cítricos brillantes", "Diciembre cocina lento cuando hay tiempo y rápido cuando no: guisos mexicanos de chile, pescado escandinavo y cenas italianas de fiesta, con banquetes ligeros. Berzas, kale, repollo, betabeles, calabaza de invierno y pecanas de Carolina del Norte hacen el trabajo fuerte, y los cítricos de temporada iluminan casi cada plato."]
-  ];
+ [
+  "Comida de fonda, con escala en Perú y África Occidental",
+  "Enero empieza con comida de fonda más ligera: wraps de bistec estilo Filadelfia, sándwiches calientes de atún y ollas grandes de sopa. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: lomo saltado y guiso de pollo y cacahuate estilo África Occidental."
+ ],
+ [
+  "Sabor de Luisiana, con Cuba y Líbano",
+  "Febrero empieza con la cocina de Luisiana: pimientos, cebolla, especias ahumadas y mucho arroz. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: picadillo cubano y lentejas con arroz y cebolla dorada."
+ ],
+ [
+  "Comida para llevar, y más allá",
+  "Marzo empieza con comida para llevar hecha en casa: fideos, pollo a la naranja y wraps crujientes con jengibre y ajo. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: carne con albahaca estilo tailandés y tazones japoneses de carne y cebolla."
+ ],
+ [
+  "Favoritos italoamericanos con especias cálidas",
+  "Abril empieza con salsa roja y más verduras: pollo a la parmesana, minestrone y calabacitas rellenas. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: pollo shawarma en bandeja y frijoles blancos estilo pizza."
+ ],
+ [
+  "Platos griegos, pitas crujientes y limón",
+  "Mayo empieza con limón, ajo, orégano y salsa fresca de yogur. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: pitas crujientes rellenas de carne y bistec salteado con limón, de inspiración vietnamita."
+ ],
+ [
+  "Parrillada con toque del Caribe",
+  "Junio empieza con comida de parrillada: especias ahumadas, ensaladas de col y maíz, a la parrilla o en sartén. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: pollo estilo jerk con camote y una ensalada de frijoles para preparar antes."
+ ],
+ [
+  "Verano de hamburguesas, de costa a costa",
+  "Julio empieza con hamburguesas, pollo crujiente y guarniciones frescas. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: hamburguesas de cebolla estilo Oklahoma y fritas cubanas."
+ ],
+ [
+  "Tex-Mex bien crujiente",
+  "Agosto empieza con Tex-Mex: enchiladas, quesadillas y burritos que también sirven para el almuerzo. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: wraps crujientes a la sartén y ensalada de arroz crujiente con pollo."
+ ],
+ [
+  "Sabor coreano, dulce y picante",
+  "Septiembre empieza con gochujang, soya, ajo y jengibre: tazones de carne, pollo en salsa y repollo crujiente. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: tazones de carne y camote con miel picante y tortitas crujientes de repollo."
+ ],
+ [
+  "Curris de inspiración india y especias cálidas",
+  "Octubre empieza con curry, garam masala, jengibre y ajo. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: tazones de albóndigas estilo banh mi y cuscús con pollo estilo marroquí."
+ ],
+ [
+  "Cocina de domingo del Sur y clásicos de una olla",
+  "Noviembre empieza con comida sureña más ligera: pollo en salsa, pan de maíz, repollo y verduras. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: tacos aplastados de pollo César y arroz con pollo."
+ ],
+ [
+  "Comida de taberna alemana y guisos lentos",
+  "Diciembre empieza con comida de taberna en casa: milanesas crujientes, salsa café, repollo y mostaza. Cerca de un tercio de los almuerzos y cenas lleva este sabor. El resto viene de otras cocinas. Nuevo este mes: chili estilo Cincinnati con espagueti y pollo adobo estilo filipino."
+ ]
+];
 
   var ES_MONTHS = Object.keys(MO).map(function (k) { return MO[k]; });
   function mon(s) { return MO[s] || s; }
@@ -365,7 +433,7 @@ pecans => nueces pecanas
     [R("(" + WSRE + ")"), function (m) { return cap(WS[m[1]]); }],
     [R("(" + MEALRE + ")"), function (m) { return MEAL[m[1]]; }],
     [R("From (" + MRE + ")"), function (m) { return "De " + MO[m[1]]; }],
-    [R("(" + MRE + ") is a first draft that is still being double-checked\\."), function (m) { return cap(MO[m[1]]) + " es un primer borrador que aún se está revisando."; }],
+    [R("(" + MRE + ") is a first draft\\. These recipes have not been cooked or tested\\."), function (m) { return cap(MO[m[1]]) + " es un primer borrador. Estas recetas no se han cocinado ni probado."; }],
     [R("(" + MRE + ") didn’t load"), function (m) { return cap(MO[m[1]]) + " no cargó"; }],
     [R("(" + MRE + ") is still being written\\."), function (m) { return cap(MO[m[1]]) + " aún se está escribiendo."; }],
     [R("(" + MRE + ") is still being written"), function (m) { return cap(MO[m[1]]) + " aún se está escribiendo"; }],

@@ -498,6 +498,7 @@
       return true;
     }
     if ((x = /^recipe-(\d{2}-[blds]\d{2,3})$/.exec(h))) {
+      x[1] = L.currentId(x[1]);
       if (!L.monthOfRecipe(x[1])) return false;
       if (m.route.view === "recipe" && m.route.recipeId === x[1]) return true;
       m.route = { view: "recipe", recipeId: x[1], ctx: null, backLabel: "Recipes", from: { view: "recipes", scroll: 0 } };
